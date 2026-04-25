@@ -1,0 +1,422 @@
+/*
+* demo.css
+* File include item demo only specific css only
+******************************************************************************/
+
+.menu .app-brand.demo {
+  height: 64px;
+}
+
+.app-brand-logo.demo svg {
+  width: 30px;
+  height: 24px;
+}
+
+.app-brand-text.demo {
+  font-size: 1.25rem;
+}
+
+.authentication-wrapper .app-brand-text.demo {
+  font-size: 1.5rem;
+  text-transform: capitalize;
+}
+
+/* ! For .layout-navbar-fixed added fix padding top to .layout-page */
+/* Default navbar */
+.layout-navbar-fixed .layout-wrapper:not(.layout-without-menu) .layout-page {
+  padding-top: 64px !important;
+}
+
+/* Navbar page z-index issue solution */
+.content-wrapper .navbar {
+  z-index: auto;
+}
+
+/*
+* Content
+******************************************************************************/
+
+.demo-blocks > * {
+  display: block !important;
+}
+
+.demo-inline-spacing > * {
+  margin: 1rem 0.375rem 0 0 !important;
+}
+
+/* ? .demo-vertical-spacing class is used to have vertical margins between elements. To remove margin-top from the first-child, use .demo-only-element class with .demo-vertical-spacing class. For example, we have used this class in forms-input-groups.html file. */
+.demo-vertical-spacing > * {
+  margin-top: 1.25rem !important;
+  margin-bottom: 0 !important;
+}
+.demo-vertical-spacing.demo-only-element > :first-child {
+  margin-top: 0 !important;
+}
+
+.demo-vertical-spacing-lg > * {
+  margin-top: 1.875rem !important;
+  margin-bottom: 0 !important;
+}
+.demo-vertical-spacing-lg.demo-only-element > :first-child {
+  margin-top: 0 !important;
+}
+
+.demo-vertical-spacing-xl > * {
+  margin-top: 5rem !important;
+  margin-bottom: 0 !important;
+}
+.demo-vertical-spacing-xl.demo-only-element > :first-child {
+  margin-top: 0 !important;
+}
+
+/* Dropdown buttons going out of small screens */
+@media (max-width: 576px) {
+  #dropdown-variation-demo .btn-group .text-truncate {
+    width: 300px;
+    position: relative;
+  }
+  #dropdown-variation-demo .btn-group .text-truncate::after {
+    position: absolute;
+    top: 45%;
+    right: 0.65rem;
+  }
+}
+/*
+* Layout demo
+******************************************************************************/
+
+.layout-demo-wrapper {
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-align: center;
+  align-items: center;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  margin-top: 1.25rem;
+}
+.layout-demo-placeholder img {
+  width: 900px;
+}
+.layout-demo-info {
+  text-align: center;
+  margin-top: 1.25rem;
+}
+
+/* Skeleton */
+.skeleton-wrap{padding:6px 2px}
+.skeleton-line,.skeleton-block{background:#e9ecef;position:relative;overflow:hidden;border-radius:10px}
+.skeleton-line{height:12px;margin-bottom:10px}
+.skeleton-line.sm{width:45%}
+.skeleton-line.md{width:75%}
+.skeleton-line.lg{width:95%}
+.skeleton-block{height:42px;margin-bottom:14px}
+.skeleton-line::after,.skeleton-block::after{
+  content:"";position:absolute;inset:0;transform:translateX(-100%);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);
+  animation:shimmer 1.1s infinite
+}
+@keyframes shimmer{100%{transform:translateX(100%)}}
+
+/* Saving overlay */
+.offcanvas-body{position:relative}
+.offcanvas-overlay{
+  position:absolute;inset:0;background:rgba(255,255,255,.75);
+  z-index:1055;display:flex;align-items:center;justify-content:center
+}
+
+/* Make pickers appear above Bootstrap offcanvas (z-index ~1050+) */
+.flatpickr-calendar { z-index: 20000 !important; }
+.ui-timepicker-wrapper { z-index: 20000 !important; }
+/* Ensure pickers appear above jquery-confirm dialogs (z-index: 99999999) */
+.flatpickr-calendar.fp-top-most { z-index: 999999999 !important; }
+
+/* datatable related start */
+/* Sort UI */
+#dtSortUI .dropdown-toggle {
+  border-radius: 8px;
+}
+
+#dtSortUI .dt-sort-menu {
+  min-width: 280px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+#dtSortUI .dt-sort-menu .form-label {
+  color: #64748b;
+}
+
+#dtSortUI .dt-sort-menu .form-select-sm {
+  border-radius: 8px;
+}
+
+/* Sorted column highlight (if not already added) */
+table.dataTable thead th.dt-sort-active {
+  background: linear-gradient(180deg, #2563eb, #1e40af) !important;
+  color: #ffffff !important;
+}
+table.dataTable tbody td.dt-sort-active { background-color: #eef2ff; }
+body.ui-dark table.dataTable tbody td.dt-sort-active { background-color: #1e293b; }
+
+/* header highlight */
+table.dataTable thead th.dt-sort-active{
+  background: #1f4fbf !important;
+  color: #fff !important;
+}
+
+/* body highlight */
+table.dataTable tbody td.dt-sort-active{
+  background: rgba(31, 79, 191, 0.08) !important;
+}
+
+/* fixed column tables also */
+.dtfc-fixed-left table tbody td.dt-sort-active,
+.dtfc-fixed-right table tbody td.dt-sort-active{
+  background: rgba(31, 79, 191, 0.08) !important;
+}
+
+/* keep dropdown above fixedHeader/fixedColumns */
+#dtSortUI .dropdown-menu {
+  z-index: 3000 !important;
+}
+
+/* DataTables fixed header usually sits high; keep it lower */
+.dataTables_wrapper .fixedHeader-floating,
+.dataTables_wrapper .fixedHeader-locked {
+  z-index: 1020 !important;
+}
+
+.card, .card-body, .dataTables_wrapper {
+  overflow: visible !important;
+}
+
+table.dataTable thead th.dt-sort-active{
+  background: #1f4fbf !important;
+  color:#fff !important;
+}
+table.dataTable tbody td.dt-sort-active{
+  background: rgba(31,79,191,0.12) !important;
+}
+
+/* datatable related end */
+
+/* ===== QueryBuilder UX fix pack (Bootstrap 5 friendly) ===== */
+
+.query-builder .select2-container {
+  min-width: 220px;
+}
+
+.query-builder .select2-selection--single {
+  height: 38px;
+}
+
+.query-builder .select2-selection__rendered {
+  line-height: 36px !important;
+}
+
+.query-builder .rules-group-container {
+  padding: 12px !important;
+  border-radius: 12px !important;
+}
+
+.query-builder .rule-container {
+  padding: 10px !important;
+  border-radius: 10px !important;
+}
+
+.query-builder .rule-filter-container,
+.query-builder .rule-operator-container,
+.query-builder .rule-value-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.query-builder .rule-filter-container select,
+.query-builder .rule-operator-container select,
+.query-builder .rule-value-container select,
+.query-builder .rule-value-container input {
+  height: 38px;
+  border-radius: 10px;
+  min-width: 220px;
+}
+
+.query-builder .rule-operator-container select {
+  min-width: 160px;
+}
+
+.query-builder .rule-filter-container select {
+  min-width: 200px;
+}
+
+/* fix the tiny spacing in between controls */
+.query-builder .rule-value-container {
+  padding-left: 0 !important;
+}
+
+/* make AND/OR buttons look clean */
+.query-builder .rules-group-header .group-conditions .btn {
+  border-radius: 10px !important;
+}
+
+/* keep buttons aligned */
+.query-builder .rules-group-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Flatpickr input inside rule */
+.query-builder .rule-value-container input.form-control {
+  width: 220px;
+}
+
+/* ===== QueryBuilder UX fix pack end ===== */
+
+/* ========== Global context menu styling (jquery-contextMenu) ========== */
+
+/* Root container */
+/* ── Context Menu ── */
+.context-menu-list {
+    position: absolute;
+    margin: 0;
+    padding: 5px;
+    list-style: none;
+    background: var(--bs-body-bg, #fff);
+    border-radius: 10px;
+    border: 1px solid var(--bs-border-color, rgba(0,0,0,.08));
+    box-shadow: 0 10px 40px rgba(0,0,0,.12), 0 2px 8px rgba(0,0,0,.06);
+    font-family: inherit;
+    font-size: .8rem;
+    color: var(--bs-body-color, #374151);
+    min-width: 190px;
+    max-width: 260px;
+    z-index: 9999;
+    transform-origin: top left;
+    animation: ctxMenuFadeIn 120ms ease-out;
+}
+.context-menu-root::before { display: none; }
+
+.context-menu-item {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    margin: 1px 0;
+    cursor: pointer;
+    white-space: nowrap;
+    line-height: 1.3;
+    background: transparent;
+    color: var(--bs-body-color, #374151);
+    border: 0;
+    border-radius: 6px;
+    font-size: .8rem;
+    font-weight: 500;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    transition: all .1s;
+}
+.context-menu-item > span,
+.context-menu-item > a {
+    flex: 1 1 auto;
+    text-decoration: none;
+    color: inherit;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    font-weight: 500;
+}
+.context-menu-item.context-menu-hover,
+.context-menu-item:hover {
+    background: rgba(var(--bs-primary-rgb, 105,108,255), .06);
+    color: var(--bs-primary, #696cff);
+}
+.context-menu-item.context-menu-disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.context-menu-separator {
+    margin: 4px 8px;
+    border: 0;
+    border-top: 1px solid var(--bs-border-color, rgba(0,0,0,.08));
+    padding: 0;
+    height: 0;
+}
+
+/* Icons */
+.context-menu-item .context-menu-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    flex-shrink: 0;
+    font-size: .8rem;
+    color: var(--bs-secondary-color, #667085);
+    transition: color .1s;
+}
+.context-menu-item .context-menu-icon::before { display: none; }
+.context-menu-item:hover .context-menu-icon,
+.context-menu-item.context-menu-hover .context-menu-icon {
+    color: var(--bs-primary, #696cff);
+}
+
+/* Danger actions */
+.context-menu-item.ld-ctx-danger,
+.context-menu-item.text-danger {
+    color: #ef4444;
+}
+.context-menu-item.ld-ctx-danger .context-menu-icon,
+.context-menu-item.text-danger .context-menu-icon {
+    color: #ef4444;
+}
+.context-menu-item.ld-ctx-danger.context-menu-hover,
+.context-menu-item.ld-ctx-danger:hover,
+.context-menu-item.text-danger.context-menu-hover,
+.context-menu-item.text-danger:hover {
+    background: rgba(239, 68, 68, .06);
+    color: #dc2626;
+}
+.context-menu-item.ld-ctx-danger:hover .context-menu-icon,
+.context-menu-item.text-danger:hover .context-menu-icon {
+    color: #dc2626;
+}
+
+/* Dark mode */
+[data-bs-theme=dark] .context-menu-list {
+    background: var(--bs-body-bg, #2f2b47);
+    border-color: var(--bs-border-color, #4a4666);
+    box-shadow: 0 10px 40px rgba(0,0,0,.35), 0 2px 8px rgba(0,0,0,.2);
+}
+[data-bs-theme=dark] .context-menu-item {
+    color: var(--bs-body-color, #cbc8e2);
+}
+[data-bs-theme=dark] .context-menu-item.context-menu-hover,
+[data-bs-theme=dark] .context-menu-item:hover {
+    background: rgba(var(--bs-primary-rgb), .1);
+    color: var(--bs-primary);
+}
+[data-bs-theme=dark] .context-menu-item .context-menu-icon {
+    color: var(--bs-secondary-color, #a09dba);
+}
+[data-bs-theme=dark] .context-menu-item:hover .context-menu-icon {
+    color: var(--bs-primary);
+}
+[data-bs-theme=dark] .context-menu-separator {
+    border-top-color: var(--bs-border-color, #4a4666);
+}
+
+@media (max-width: 576px) {
+    .context-menu-list { min-width: 170px; max-width: 90vw; }
+    .context-menu-item { padding: 10px 14px; font-size: .82rem; }
+}
+
+@keyframes ctxMenuFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

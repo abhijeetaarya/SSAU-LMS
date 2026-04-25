@@ -1,0 +1,365 @@
+/* ============================================================
+   Start Solar — Loader Components
+   File: public/css/solar-loader.css
+   Include in your layout: <link rel="stylesheet" href="{{ asset('css/solar-loader.css') }}">
+   ============================================================ */
+
+:root {
+  --ss-sun:     #FFB800;   /* golden sun */
+  --ss-glow:    #FF8C00;   /* deep amber glow */
+  --ss-sky:     #00C2FF;   /* electric blue */
+  --ss-navy:    #0A1628;   /* dark background */
+  --ss-navy2:   #0E2040;
+  --ss-white:   #FFFFFF;
+}
+
+
+/* ──────────────────────────────────────────────────────────
+   PAGE LOAD OVERLAY
+   Usage: <x-solar-loader />  or  @include('components.solar-loader')
+   Show  : document.getElementById('ssLoader').classList.add('ss-active')
+   Hide  : document.getElementById('ssLoader').classList.remove('ss-active')
+   ────────────────────────────────────────────────────────── */
+
+.ss-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--ss-navy);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+.ss-overlay.ss-active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ── Spinner wrapper ── */
+.ss-spinner {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Outer dashed orbit */
+.ss-orbit-outer {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(255, 184, 0, 0.18);
+  animation: ss-orbit-cw 12s linear infinite;
+}
+.ss-orbit-outer::after {
+  content: '';
+  position: absolute;
+  width: 11px; height: 11px;
+  background: var(--ss-sun);
+  border-radius: 50%;
+  top: -5.5px; left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 10px var(--ss-sun), 0 0 22px rgba(255,184,0,.45);
+}
+
+/* Inner dashed orbit */
+.ss-orbit-inner {
+  position: absolute;
+  width: 104px; height: 104px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(0, 194, 255, 0.15);
+  animation: ss-orbit-ccw 8s linear infinite;
+}
+.ss-orbit-inner::after {
+  content: '';
+  position: absolute;
+  width: 7px; height: 7px;
+  background: var(--ss-sky);
+  border-radius: 50%;
+  bottom: -3.5px; left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 8px var(--ss-sky);
+}
+
+@keyframes ss-orbit-cw  { to { transform: rotate(360deg); } }
+@keyframes ss-orbit-ccw { to { transform: rotate(-360deg); } }
+
+/* Sweeping arc */
+.ss-arc-svg {
+  position: absolute;
+  width: 128px; height: 128px;
+  animation: ss-arc-rotate 2.2s ease-in-out infinite;
+}
+@keyframes ss-arc-rotate { to { transform: rotate(360deg); } }
+
+.ss-arc-svg circle {
+  fill: none;
+  stroke: var(--ss-sun);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-dasharray: 220;
+  stroke-dashoffset: 170;
+  animation: ss-arc-dash 2.2s ease-in-out infinite;
+}
+@keyframes ss-arc-dash {
+  0%   { stroke-dashoffset: 210; opacity: .35; }
+  50%  { stroke-dashoffset: 45;  opacity: 1; }
+  100% { stroke-dashoffset: 210; opacity: .35; }
+}
+
+/* Rotating rays wrapper */
+.ss-rays-ring {
+  position: absolute;
+  width: 58px; height: 58px;
+  animation: ss-orbit-cw 4.5s linear infinite;
+}
+.ss-rays-ring span {
+  position: absolute;
+  display: block;
+  width: 3px; height: 9px;
+  background: linear-gradient(to bottom, var(--ss-sun), transparent);
+  border-radius: 3px;
+  left: 50%;
+  transform-origin: bottom center;
+}
+
+/* Sun core */
+.ss-sun-core {
+  position: relative;
+  z-index: 2;
+  width: 52px; height: 52px;
+  background: radial-gradient(circle at 38% 34%, #FFE566, var(--ss-sun) 55%, var(--ss-glow));
+  border-radius: 50%;
+  box-shadow:
+    0 0 22px rgba(255,184,0,.85),
+    0 0 50px rgba(255,184,0,.4),
+    0 0 90px rgba(255,184,0,.15);
+  animation: ss-sun-pulse 2.8s ease-in-out infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@keyframes ss-sun-pulse {
+  0%, 100% {
+    box-shadow: 0 0 22px rgba(255,184,0,.85), 0 0 50px rgba(255,184,0,.4), 0 0 90px rgba(255,184,0,.15);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 34px rgba(255,184,0,1), 0 0 70px rgba(255,184,0,.55), 0 0 120px rgba(255,184,0,.22);
+    transform: scale(1.08);
+  }
+}
+
+/* Brand name */
+.ss-brand {
+  margin-top: 30px;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--ss-white);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ss-brand span { color: var(--ss-sun); }
+
+/* Progress bar */
+.ss-bar-wrap {
+  width: 130px;
+  height: 3px;
+  background: rgba(255,255,255,.07);
+  border-radius: 4px;
+  margin-top: 18px;
+  overflow: hidden;
+}
+.ss-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--ss-glow), var(--ss-sun));
+  border-radius: 4px;
+  box-shadow: 0 0 8px rgba(255,184,0,.7);
+  animation: ss-bar-fill 2.8s ease-in-out infinite;
+}
+@keyframes ss-bar-fill {
+  0%   { width: 0%;   opacity: 1; }
+  80%  { width: 100%; opacity: 1; }
+  100% { width: 100%; opacity: 0; }
+}
+
+/* Status text */
+.ss-status {
+  margin-top: 12px;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: .72rem;
+  color: rgba(255,255,255,.35);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  animation: ss-blink 2.8s ease-in-out infinite;
+}
+@keyframes ss-blink {
+  0%, 100% { opacity: .35; }
+  50%       { opacity: .85; }
+}
+
+
+/* ──────────────────────────────────────────────────────────
+   BUTTON LOADERS
+   Add class  `ss-loading`  to any .ss-btn to show loader.
+   Remove the class to restore.
+   ────────────────────────────────────────────────────────── */
+
+.ss-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border-radius: 100px;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: .9rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  overflow: hidden;
+  transition: opacity .2s, transform .15s, box-shadow .2s;
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.ss-btn:active { transform: scale(.97); }
+.ss-btn.ss-loading { pointer-events: none; }
+
+/* Variants */
+.ss-btn-primary {
+  background: linear-gradient(135deg, var(--ss-sun), var(--ss-glow));
+  color: #0A1628;
+  box-shadow: 0 4px 18px rgba(255,184,0,.38);
+}
+.ss-btn-primary:hover { box-shadow: 0 6px 28px rgba(255,184,0,.55); }
+
+.ss-btn-outline {
+  background: transparent;
+  color: var(--ss-sun);
+  border: 2px solid var(--ss-sun);
+}
+.ss-btn-outline:hover { background: rgba(255,184,0,.07); }
+
+.ss-btn-sky {
+  background: linear-gradient(135deg, var(--ss-sky), #0090CC);
+  color: white;
+  box-shadow: 0 4px 18px rgba(0,194,255,.3);
+}
+.ss-btn-sky:hover { box-shadow: 0 6px 28px rgba(0,194,255,.5); }
+
+.ss-btn-dark {
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.15);
+  color: white;
+}
+.ss-btn-dark:hover { background: rgba(255,255,255,.12); }
+
+/* Shimmer on primary during load */
+.ss-btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -80%;
+  width: 55%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent);
+  transform: skewX(-18deg);
+}
+.ss-btn-primary.ss-loading::after {
+  animation: ss-shimmer 1.3s ease-in-out infinite;
+}
+@keyframes ss-shimmer { to { left: 130%; } }
+
+/* Text + loader slot */
+.ss-btn-text {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; gap: 6px;
+  transition: opacity .18s;
+}
+.ss-btn-loader {
+  position: absolute;
+  inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity .18s;
+  z-index: 2;
+}
+.ss-btn-loader-label {
+  font-size: .82rem;
+  font-weight: 600;
+}
+
+.ss-btn.ss-loading .ss-btn-text   { opacity: 0; }
+.ss-btn.ss-loading .ss-btn-loader { opacity: 1; }
+
+/* ── A: Mini ray spinner (primary) ── */
+.ss-mini-sun {
+  width: 20px; height: 20px;
+  position: relative;
+  animation: ss-orbit-cw 1s linear infinite;
+  flex-shrink: 0;
+}
+.ss-mini-sun .ss-ms-core {
+  position: absolute;
+  inset: 5px;
+  background: radial-gradient(circle, #FFE566, var(--ss-sun));
+  border-radius: 50%;
+}
+.ss-mini-sun .ss-ms-ray {
+  position: absolute;
+  width: 2.5px; height: 6px;
+  background: linear-gradient(to bottom, #FFE566, transparent);
+  border-radius: 2px;
+  left: 50%;
+  transform-origin: bottom center;
+}
+
+/* ── B: Pulse dots ── */
+.ss-pulse-dots {
+  display: flex; gap: 5px; align-items: center;
+  flex-shrink: 0;
+}
+.ss-pulse-dots span {
+  display: block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  animation: ss-dot-bounce 1.2s ease-in-out infinite;
+}
+.ss-pulse-dots span:nth-child(2) { animation-delay: .17s; }
+.ss-pulse-dots span:nth-child(3) { animation-delay: .34s; }
+@keyframes ss-dot-bounce {
+  0%, 80%, 100% { transform: scale(.55); opacity: .35; }
+  40%            { transform: scale(1.2); opacity: 1; }
+}
+.ss-dots-yellow span { background: #0A1628; }   /* on primary (dark dots on gold) */
+.ss-dots-gold   span { background: var(--ss-sun); }
+.ss-dots-sky    span { background: var(--ss-sky); }
+.ss-dots-white  span { background: white; }
+
+/* ── C: Arc spinner ── */
+.ss-arc-btn {
+  width: 20px; height: 20px;
+  animation: ss-orbit-cw 1s linear infinite;
+  flex-shrink: 0;
+}
+.ss-arc-btn circle {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 34;
+}
